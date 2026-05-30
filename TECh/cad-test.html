@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD Test</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <script nomodule src="https://unpkg.com/@google/model-viewer/dist/model-viewer-legacy.js"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #081227;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .wrap {
+      width: min(1000px, 92vw);
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+    }
+
+    p {
+      color: #b9c7df;
+      margin-bottom: 16px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 70vh;
+      min-height: 500px;
+      background: #0d1730;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+    }
+
+    .log {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      white-space: pre-wrap;
+      color: #d9e7ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>XM430 Bracket Test</h1>
+    <p>This checks whether the GLB itself loads correctly.</p>
+
+    <model-viewer
+      id="mv"
+      src="./Camer2Ubracket_V2.glb"
+      poster="./Camera_mounting_Plate.jpeg"
+      alt="XM430 bracket"
+      camera-controls
+      auto-rotate
+      shadow-intensity="1"
+      exposure="1"
+      environment-image="neutral">
+    </model-viewer>
+
+    <div class="log" id="log">Waiting for model...</div>
+  </div>
+
+  <script>
+    const mv = document.getElementById('mv');
+    const log = document.getElementById('log');
+
+    mv.addEventListener('load', () => {
+      log.textContent = 'Model loaded successfully: ' + mv.getAttribute('src');
+      console.log('Model loaded successfully');
+    });
+
+    mv.addEventListener('error', (e) => {
+      log.textContent = 'Model failed to load: ' + mv.getAttribute('src');
+      console.error('Model failed to load', e);
+    });
+  </script>
+</body>
+</html>
